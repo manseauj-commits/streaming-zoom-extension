@@ -1,0 +1,182 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #141414;
+  --surface:   #1e1e1e;
+  --border:    #2e2e2e;
+  --accent:    #7c6af7;
+  --accent-h:  #9a8bff;
+  --text:      #e8e8e8;
+  --muted:     #888;
+  --radius:    8px;
+  --track-h:   4px;
+  --thumb-sz:  16px;
+}
+
+html { min-width: 280px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  width: 280px;
+  padding: 14px;
+  line-height: 1.4;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.logo  { font-size: 18px; color: var(--accent); }
+.title { font-weight: 600; font-size: 14px; flex: 1; }
+
+/* ── Toggle switch ───────────────────────────────────────── */
+.toggle-wrap { cursor: pointer; line-height: 0; }
+.toggle-wrap input { display: none; }
+.toggle-track {
+  display: inline-flex;
+  align-items: center;
+  width: 38px;
+  height: 20px;
+  background: var(--border);
+  border-radius: 999px;
+  transition: background 0.2s;
+  padding: 2px;
+}
+.toggle-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--muted);
+  border-radius: 50%;
+  transition: transform 0.2s, background 0.2s;
+}
+.toggle-wrap input:checked ~ .toggle-track { background: var(--accent); }
+.toggle-wrap input:checked ~ .toggle-track .toggle-thumb {
+  transform: translateX(18px);
+  background: #fff;
+}
+
+/* ── Notice ──────────────────────────────────────────────── */
+.notice {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.hidden { display: none; }
+
+/* ── Sections ────────────────────────────────────────────── */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.row-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.val { font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* ── Range inputs ────────────────────────────────────────── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: var(--track-h);
+  background: var(--border);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--thumb-sz);
+  height: var(--thumb-sz);
+  background: var(--accent);
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--accent);
+  transition: background 0.15s, transform 0.1s;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  background: var(--accent-h);
+  transform: scale(1.15);
+}
+input[type="range"]:focus::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgba(124,106,247,0.35);
+}
+
+/* ── Presets ─────────────────────────────────────────────── */
+.presets {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.preset {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.preset:hover,
+.preset.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(124,106,247,0.08);
+}
+
+/* ── Action buttons ──────────────────────────────────────── */
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+button {
+  flex: 1;
+  padding: 8px;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+button:hover  { opacity: 0.88; }
+button:active { transform: scale(0.97); }
+
+#smartFill {
+  background: var(--accent);
+  color: #fff;
+}
+.secondary {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.secondary:hover { color: var(--text); border-color: #555; }
+
+#controls.disabled { opacity: 0.4; pointer-events: none; }
+#controls.disabled #toggleEnabled { pointer-events: auto; }

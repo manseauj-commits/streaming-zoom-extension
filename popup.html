@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultrawide Stream Zoom</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <span class="logo">⬡</span>
+    <span class="title">Stream Zoom</span>
+    <label class="toggle-wrap" title="Enable / disable zoom">
+      <input type="checkbox" id="toggleEnabled">
+      <span class="toggle-track">
+        <span class="toggle-thumb"></span>
+      </span>
+    </label>
+  </div>
+
+  <div id="no-video" class="notice hidden">
+    No video detected on this page.
+  </div>
+
+  <div id="controls">
+    <div class="section">
+      <div class="row-label">
+        <span>Zoom</span>
+        <span id="zoomVal" class="val">1.50×</span>
+      </div>
+      <input type="range" id="zoom" min="1" max="4" step="0.05" value="1.5">
+      <div class="presets">
+        <button class="preset" data-zoom="1.25">1.25×</button>
+        <button class="preset" data-zoom="1.33">1.33×</button>
+        <button class="preset" data-zoom="1.5">1.5×</button>
+        <button class="preset" data-zoom="2">2×</button>
+        <button class="preset" data-zoom="3">3×</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="row-label">
+        <span>Pan X</span>
+        <span id="panXVal" class="val">0%</span>
+      </div>
+      <input type="range" id="panX" min="-50" max="50" step="1" value="0">
+    </div>
+
+    <div class="section">
+      <div class="row-label">
+        <span>Pan Y</span>
+        <span id="panYVal" class="val">0%</span>
+      </div>
+      <input type="range" id="panY" min="-50" max="50" step="1" value="0">
+    </div>
+
+    <div class="actions">
+      <button id="smartFill" title="Compute zoom to fill your screen width">
+        ⬡ Smart Fill
+      </button>
+      <button id="resetBtn" class="secondary">Reset</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
