@@ -54,3 +54,7 @@ The extension looks for the largest visible video on the page, so it isn't limit
 | `content.js` | Finds the video and applies zoom and pan |
 | `popup.html`, `popup.css`, `popup.js` | Toolbar popup |
 | `gen-icons.js` | Optional script that draws the icons (needs Node.js and the `canvas` package) |
+
+## License
+
+[MIT](LICENSE)
