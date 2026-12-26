@@ -3,7 +3,7 @@
   "name": "Ultrawide Stream Zoom",
   "version": "1.0.0",
   "description": "Zoom and pan video on any streaming platform — built for ultrawide monitors.",
-  "permissions": ["activeTab", "scripting", "storage"],
+  "permissions": ["activeTab", "scripting"],
   "host_permissions": ["<all_urls>"],
   "action": {
     "default_popup": "popup.html",
